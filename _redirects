@@ -22,3 +22,24 @@
 /tiktok      /?utm_source=tiktok&utm_medium=social&utm_campaign=bio     302
 /youtube     /?utm_source=youtube&utm_medium=social&utm_campaign=bio    302
 /pinterest   /?utm_source=pinterest&utm_medium=social&utm_campaign=bio  302
+
+# Variantes de los enlaces de redes (barra final y mayúsculas), por si el enlace de la bio está escrito así
+/facebook/    /?utm_source=facebook&utm_medium=social&utm_campaign=bio   302
+/Facebook     /?utm_source=facebook&utm_medium=social&utm_campaign=bio   302
+/Facebook/    /?utm_source=facebook&utm_medium=social&utm_campaign=bio   302
+/instagram/   /?utm_source=instagram&utm_medium=social&utm_campaign=bio   302
+/Instagram    /?utm_source=instagram&utm_medium=social&utm_campaign=bio   302
+/Instagram/   /?utm_source=instagram&utm_medium=social&utm_campaign=bio   302
+/tiktok/      /?utm_source=tiktok&utm_medium=social&utm_campaign=bio   302
+/TikTok       /?utm_source=tiktok&utm_medium=social&utm_campaign=bio   302
+/Tiktok       /?utm_source=tiktok&utm_medium=social&utm_campaign=bio   302
+/TikTok/      /?utm_source=tiktok&utm_medium=social&utm_campaign=bio   302
+/Tiktok/      /?utm_source=tiktok&utm_medium=social&utm_campaign=bio   302
+/youtube/     /?utm_source=youtube&utm_medium=social&utm_campaign=bio   302
+/YouTube      /?utm_source=youtube&utm_medium=social&utm_campaign=bio   302
+/Youtube      /?utm_source=youtube&utm_medium=social&utm_campaign=bio   302
+/YouTube/     /?utm_source=youtube&utm_medium=social&utm_campaign=bio   302
+/Youtube/     /?utm_source=youtube&utm_medium=social&utm_campaign=bio   302
+/pinterest/   /?utm_source=pinterest&utm_medium=social&utm_campaign=bio   302
+/Pinterest    /?utm_source=pinterest&utm_medium=social&utm_campaign=bio   302
+/Pinterest/   /?utm_source=pinterest&utm_medium=social&utm_campaign=bio   302
