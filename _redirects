@@ -1,4 +1,10 @@
 # URLs antiguas de Shopify
+# URLs /en/ que Google sigue mostrando: redirección directa (un solo salto) a la página en español que existe
+/en/pages/ahorra-cada-dia   /pages/como-ahorrar-coche-electrico   301
+/pages/ahorra-cada-dia      /pages/como-ahorrar-coche-electrico   301
+/en/blogs/novedades-y-lanzamientos/calendario-lanzamientos-coches-electricos-espana-2026   /blogs/lanzamientos-coches-electricos-chinos-2027/coches-electricos-chinos-llegan-espana-2027-lista-lanzamientos   301
+/blogs/novedades-y-lanzamientos/calendario-lanzamientos-coches-electricos-espana-2026      /blogs/lanzamientos-coches-electricos-chinos-2027/coches-electricos-chinos-llegan-espana-2027-lista-lanzamientos   301
+
 # Versión en inglés antigua de Shopify (/en/...) -> misma página en español
 /en/*   /:splat   301
 
