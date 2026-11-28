@@ -12,7 +12,7 @@ spec.json:
   "seo_title": "Título para Google (opcional)",
   "description": "Meta descripción / resumen",
   "date": "2026-11-11T10:30:00+01:00",
-  "author": "Equipo Amura",
+  "author": "Francisco Julián Sánchez",
   "image": "/assets/img/portada.webp",
   "image_alt": "ALT de la portada",
   "body_file": "ruta/al/cuerpo.html"
@@ -68,7 +68,8 @@ t['datetime'] = spec['date']
 t.string = fecha
 au = hdr.select_one('.caption-with-letter-spacing span')
 if au:
-    au.string = spec.get('author', 'Equipo Amura')
+    au.clear()
+    au.append(BeautifulSoup('Por <a href="/pages/sobre-el-autor" rel="author">%s</a>' % spec.get('author', 'Francisco Julián Sánchez'), 'html.parser'))
 
 content = art.find('div', class_='article-template__content')
 content.clear()
@@ -86,7 +87,7 @@ for sc in s.find_all('script', type='application/ld+json'):
             'mainEntityOfPage': {'@type': 'WebPage', '@id': SITE + url_path},
             'articleBody': text, 'headline': spec['title'], 'description': spec['description'],
             'image': SITE + spec['image'], 'datePublished': spec['date'], 'dateModified': spec['date'],
-            'author': {'@type': 'Person', 'name': spec.get('author', 'Equipo Amura')},
+            'author': {'@type': 'Person', 'name': spec.get('author', 'Francisco Julián Sánchez'), 'url': SITE + '/pages/sobre-el-autor'},
         })
         sc.string = json.dumps(d, ensure_ascii=False)
 

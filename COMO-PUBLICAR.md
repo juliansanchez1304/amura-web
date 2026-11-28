@@ -23,7 +23,7 @@ Copia los WebP a `assets/img/` con el nombre exacto usado en el HTML (portada in
   "seo_title": "Título para Google (opcional)",
   "description": "Meta descripción / resumen (≈150-160 caracteres)",
   "date": "2026-11-12T09:00:00+01:00",
-  "author": "Equipo Amura",
+  "author": "Francisco Julián Sánchez",
   "image": "/assets/img/amura-byd-atto-2-espana-portada.webp",
   "image_alt": "ALT de la portada",
   "body_file": "/tmp/atto2/body.html"
