@@ -1552,6 +1552,22 @@ gtag('js',new Date());gtag('config','G-RGHMMSZ26L');
     ejecutarCalculosIniciales();
   }
 </script>
+<script>
+/* Analítica: registra una vez por herramienta cuando el usuario cambia un dato de la calculadora */
+(function () {
+  var enviados = {};
+  document.addEventListener("change", function (e) {
+    var t = e.target;
+    if (!t || t.tagName !== "INPUT" || !t.closest) return;
+    var panel = t.closest(".calc-panel");
+    if (!panel) return;
+    var herramienta = (panel.id || "calculadora").replace(/^tab-/, "");
+    if (enviados[herramienta]) return;
+    enviados[herramienta] = true;
+    try { if (window.gtag) gtag("event", "uso_calculadora", { herramienta: herramienta }); } catch (er) {}
+  });
+})();
+</script>
 <!-- SCHEMA MARKUP (DATOS ESTRUCTURADOS DE GOOGLE) -->
 <script type="application/ld+json">
 {
