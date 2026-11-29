@@ -839,6 +839,9 @@ gtag('js',new Date());gtag('config','G-RGHMMSZ26L');
   .amura-sim__fill { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #86efac, var(--green)); transition: width .35s ease; }
   .amura-sim__out { margin: 14px 0 0; font-size: 17px; line-height: 1.45; min-height: 3em; color: var(--ink); }
   .amura-sim__out strong { color: var(--green-d); font-weight: 800; }
+  .amura-sim__lab { display: block; margin: 14px 0 6px; font-size: 13px; font-weight: 700; color: var(--slate); }
+  .amura-sim__sel { width: 100%; padding: 11px 12px; font: inherit; font-size: 15px; color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 10px; }
+  .amura-sim__det { margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: var(--slate); }
   .amura-sim__note { margin: 10px 0 0; font-size: 13px; color: var(--slate); }
 
   /* ---------- Cifras ---------- */
@@ -879,19 +882,26 @@ gtag('js',new Date());gtag('config','G-RGHMMSZ26L');
 <div class="amura__simgrid">
 <div>
 <h2 class="amura__simtitle">¿Cada cuánto cargarías?</h2>
-<p class="amura__simtext">Mueve la barra con los kilómetros que haces al día y mira lo poco que tendrías que enchufar el coche.</p>
+<p class="amura__simtext">Elige uno de los coches que analizamos, marca los kilómetros que haces al día y mira cada cuántos días tendrías que enchufarlo, con la autonomía homologada (WLTP) de esa versión.</p>
 <!-- EDITA: enlace de la calculadora de ahorro -->
 <a class="amura__calc" href="/pages/calculadora-coche-electrico">Calcula cuánto ahorras</a>
 <a class="amura__link" href="/pages/estudio-compra-coche-electrico">¿Qué coche encaja con tu uso? Pide tu asesoramiento</a>
 </div>
 <div class="amura-sim">
-<p class="amura-sim__q" id="amura-q">¿Cuántos kilómetros haces al día?</p>
+<p class="amura-sim__q">Elige tu coche y tus kilómetros diarios</p>
+<label class="amura-sim__lab" for="amura-car">1. Coche</label>
+<select class="amura-sim__sel" id="amura-car"></select>
+<label class="amura-sim__lab" for="amura-ver">2. Versión</label>
+<select class="amura-sim__sel" id="amura-ver"></select>
+<label class="amura-sim__lab" for="amura-range" id="amura-q">3. Kilómetros que haces al día</label>
 <div class="amura-sim__km"><span id="amura-km">40</span><small>km al día</small></div>
 <input aria-labelledby="amura-q" id="amura-range" max="300" min="10" step="5" type="range" value="40"/>
+<label class="amura-sim__lab" for="amura-lvl">4. Hasta qué nivel cargas la batería</label>
+<select class="amura-sim__sel" id="amura-lvl"><option value="0.8">Hasta el 80 % (lo habitual a diario)</option><option value="1">Hasta el 100 %</option></select>
 <div aria-hidden="true" class="amura-sim__track"><div class="amura-sim__fill" id="amura-fill"></div></div>
 <p aria-live="polite" class="amura-sim__out" id="amura-out"></p>
+<p class="amura-sim__det" id="amura-det"></p>
 <p class="amura-sim__note" id="amura-note"></p>
-</div>
 </div>
 </div>
 </div>
@@ -911,28 +921,66 @@ gtag('js',new Date());gtag('config','G-RGHMMSZ26L');
   var root = document.getElementById('amura-hero');
   if (!root) return;
 
-  /* EDITA: autonomía de referencia en km para el simulador */
-  var RANGE_KM = 450;
+  /* Datos por versión: [marca, modelo, [[versión, autonomía WLTP km, batería kWh, consumo WLTP kWh/100 km]]].
+     Mismos datos homologados que el comparador de la web (/pages/comparador-coches-electricos). */
+  var CARS = [["BYD","Dolphin Surf",[["Active",220,30,15.5],["Boost 4 plazas",322,43.2,15.6],["Boost 5 plazas",322,43.2,15.6],["Comfort 4 plazas",310,43.2,16],["Comfort 5 plazas",310,43.2,16]]],["BYD","Atto 2",[["Active",312,45.1,16],["Boost",312,45.1,16],["Comfort",430,64.8,17.4]]],["BYD","Dolphin",[["Comfort",427,60.48,15.9],["Design",427,60.48,15.9]]],["BYD","Atto 3 EVO",[["Design",510,74.8,16.4],["Excellence",470,74.8,17.8]]],["BYD","Seal",[["Comfort",460,61.4,15.4],["Design",570,82.5,16.6],["Excellence AWD",520,82.5,18.2]]],["BYD","Sealion 7",[["Comfort",482,82.5,19.9],["Design AWD",456,82.5,21.4],["Excellence AWD",502,91.3,21.9]]],["BYD","Tang",[["Flagship",530,108.81,24]]],["MG","MG4 Electric",[["Standard 49 kWh",350,49,17],["Luxury 64 kWh",450,64,16.6],["77 kWh",545,77,16.1],["XPower AWD",405,64,19]]],["MG","MG S5 EV",[["Comfort 49 kWh",340,49,16.6],["Comfort 64 kWh",480,64,15.5],["Luxury 64 kWh",465,64,16]]],["MG","Cyberster",[["Trophy (un motor)",440,77,null],["GT (dos motores)",320,77,null]]],["Omoda","Omoda 5 EV",[["Pure",430,61,15.9],["Premium",430,61,15.9]]],["Geely","Geely E5",[["Pro",430,60.22,15.8],["Pro+",475,68.39,16],["Max+",455,68.39,16.2]]],["Lynk & Co","Lynk & Co 02",[["Core",435,66,17.6],["More",445,66,17.1]]],["Zeekr","Zeekr X",[["Core",330,51,17.4],["Long Range",405,63.4,17.4],["Privilege AWD",415,69,18.1]]],["Zeekr","Zeekr 7X",[["Core",480,75,17.8],["Long Range",615,100,17.7],["Privilege AWD",543,100,19.9]]],["Zeekr","Zeekr 7GT",[["Core",519,75,16.6],["Long Range",655,100,16.9],["Privilege AWD",558,100,19.8]]],["Zeekr","Zeekr 001",[["Estándar",620,100,18.2],["Performance AWD",590,100,18.5],["Privilege AWD",580,100,18.5],["Sport Edition AWD",580,100,18.5]]],["XPENG","XPENG G6",[["RWD Standard Range",480,68.5,16.6],["RWD Long Range",535,null,17.5],["AWD Performance",510,80.8,18.4]]],["XPENG","XPENG G9",[["RWD Standard Range",502,79,18.4],["RWD Long Range",585,null,18.6],["AWD Performance",540,93.1,20.1]]],["Leapmotor","Leapmotor T03",[["T03",275,37.3,16.3]]],["Leapmotor","Leapmotor B03X",[["Life Pro",292,39.8,15.5],["Design Pro Max",382,53,15.7]]],["Leapmotor","Leapmotor B05",[["Life Pro",401,56.2,13.8],["Design Pro Max",482,67.1,14.2]]],["Leapmotor","Leapmotor B10",[["Life Pro (eléctrico)",361,56.2,17.3],["Design Pro Max (eléctrico)",434,67.1,17.2]]],["Leapmotor","Leapmotor C10",[["Life (eléctrico)",420,69.9,19.7],["Design (eléctrico)",420,69.9,19.7],["Pro Max",510,81.9,18],["Pro Max AWD",437,81.9,20.9]]],["smart","smart #1",[["Pure",310,49,18.1],["Pro",310,49,18.1],["Pro+",420,66,17.4],["Premium",440,66,16.8]]],["smart","smart #3",[["Pro",325,49,17.2],["Pro+",435,66,16.8],["Premium",455,66,16.3],["Brabus AWD",415,66,17.6]]],["GAC","GAC Aion UT",[["Premium",430,62,null],["Luxury",430,62,null]]],["GAC","GAC Aion V",[["Premium",510,75.3,null],["Luxury",510,75.3,null]]]];
 
   var range = root.querySelector('#amura-range');
   var kmEl = root.querySelector('#amura-km');
   var fill = root.querySelector('#amura-fill');
   var out = root.querySelector('#amura-out');
+  var det = root.querySelector('#amura-det');
   var note = root.querySelector('#amura-note');
+  var selCar = root.querySelector('#amura-car');
+  var selVer = root.querySelector('#amura-ver');
+  var selLvl = root.querySelector('#amura-lvl');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  note.textContent = 'Cálculo orientativo con ' + RANGE_KM + ' km de autonomía.';
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  var html = '', lastBrand = '';
+  CARS.forEach(function (c, i) {
+    if (c[0] !== lastBrand) { if (lastBrand) html += '</optgroup>'; html += '<optgroup label="' + esc(c[0]) + '">'; lastBrand = c[0]; }
+    html += '<option value="' + i + '">' + esc(c[1]) + '</option>';
+  });
+  selCar.innerHTML = html + '</optgroup>';
+  var start = 0;
+  CARS.forEach(function (c, i) { if (c[1] === 'Atto 2') start = i; });
+  selCar.value = String(start);
+
+  function fillVersions() {
+    var vs = CARS[+selCar.value][2];
+    selVer.innerHTML = vs.map(function (v, i) {
+      return '<option value="' + i + '">' + esc(v[0]) + ' · ' + v[1] + ' km</option>';
+    }).join('');
+  }
 
   function update() {
     var km = parseInt(range.value, 10);
-    var days = Math.max(1, Math.floor(RANGE_KM / km));
+    var car = CARS[+selCar.value];
+    var v = car[2][+selVer.value] || car[2][0];
+    var lvl = parseFloat(selLvl.value);
+    var usable = v[1] * lvl;
+    var days = Math.floor(usable / km);
     kmEl.textContent = km;
-    fill.style.width = Math.min(100, (km / RANGE_KM) * 100) + '%';
-    out.innerHTML = days === 1
-      ? 'Con ese uso cargarías <strong>cada día</strong>.'
-      : 'Con ese uso cargarías solo <strong>cada ' + days + ' días</strong>.';
+    fill.style.width = Math.min(100, (km / usable) * 100) + '%';
+    if (days < 1) {
+      out.innerHTML = 'Con <strong>' + km + ' km al día</strong> tendrías que <strong>cargar a mitad de jornada</strong>: superas los ' + Math.round(usable) + ' km que da ' + esc(car[1]) + ' con esa carga.';
+    } else if (days === 1) {
+      out.innerHTML = 'Con ese uso cargarías <strong>cada día</strong>.';
+    } else {
+      out.innerHTML = 'Con ese uso cargarías solo <strong>cada ' + days + ' días</strong>.';
+    }
+    var d = esc((car[1].indexOf(car[0]) === 0 ? car[1] : car[0] + ' ' + car[1]) + ' ' + v[0]) + ': autonomía WLTP ' + v[1] + ' km';
+    if (v[2]) d += ', batería ' + String(v[2]).replace('.', ',') + ' kWh';
+    if (v[3]) d += ', consumo homologado ' + String(v[3]).replace('.', ',') + ' kWh/100 km (unos ' + (km * v[3] / 100).toFixed(1).replace('.', ',') + ' kWh al día con tus km)';
+    det.innerHTML = d + '.';
+    note.textContent = 'Cálculo: autonomía WLTP de la versión × ' + Math.round(lvl * 100) + ' % de carga ÷ tus km diarios, redondeado hacia abajo. Son cifras homologadas de fabricante: en uso real varían con velocidad, temperatura y tipo de vía.';
   }
+  selCar.addEventListener('change', function () { fillVersions(); update(); });
+  selVer.addEventListener('change', update);
+  selLvl.addEventListener('change', update);
   range.addEventListener('input', update);
+  fillVersions();
   update();
 
   var nums = root.querySelectorAll('.amura-stat__n[data-to]');
