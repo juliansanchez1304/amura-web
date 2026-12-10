@@ -7,6 +7,24 @@
 
 # Feed antiguo que Google sigue visitando (variante /en/ en un solo salto)
 /en/blogs/los-7-mitos-sobre-el-coche-electrico-desmentidos-con-datos.atom   /pages/revista   301
+/en/blogs/autonomia-real-vs-wltp-en-coches-electricos-cuanto-recorren-realmente.atom   /pages/revista   301
+/en/blogs/bomba-de-calor-en-coches-electricos-por-que-es-imprescindible-en-invierno.atom   /pages/revista   301
+/en/blogs/carga.atom   /pages/revista   301
+/en/blogs/carga-en-casa-wallbox.atom   /pages/revista   301
+/en/blogs/carga-vehiculo-electrico.atom   /pages/revista   301
+/en/blogs/como-viajar-en-coche-electrico-planificacion-tiempos-y-carga-rapida.atom   /pages/revista   301
+/en/blogs/cuanto-cuesta-cargar-un-vehiculo-electrico.atom   /pages/revista   301
+/en/blogs/degradacion-y-vida-util.atom   /pages/revista   301
+/en/blogs/diferentes-tipos-de-cables-y-conectores.atom   /pages/revista   301
+/en/blogs/freno-regenerativo-y-pedales-como-funciona-y-cuanta-energia-recupera.atom   /pages/revista   301
+/en/blogs/guias.atom   /pages/revista   301
+/en/blogs/guias-de-compra.atom   /pages/revista   301
+/en/blogs/mantenimiento-y-averias-en-coches-electricos-mitos-costes-y-piezas-de-desgaste.atom   /pages/revista   301
+/en/blogs/mejores-coches-2026.atom   /pages/revista   301
+/en/blogs/noticias.atom   /pages/revista   301
+/en/blogs/novedades-y-lanzamientos.atom   /pages/revista   301
+/en/blogs/primeros-pasos-con-tu-coche-electrico-guia-esencial-de-inicio.atom   /pages/revista   301
+/en/blogs/tipos-de-baterias.atom   /pages/revista   301
 
 # Versión en inglés antigua de Shopify (/en/...) -> misma página en español
 /en/*   /:splat   301
@@ -83,6 +101,24 @@
 /blogs/comparativas-y-analisis.atom                                                                             /pages/revista  301
 /blogs/coche-electrico-circulando-por-autopista-a-alta-velocidad.atom                                           /pages/revista  301
 /blogs/los-7-mitos-sobre-el-coche-electrico-desmentidos-con-datos.atom                                          /pages/revista  301
+/blogs/autonomia-real-vs-wltp-en-coches-electricos-cuanto-recorren-realmente.atom                               /pages/revista  301
+/blogs/bomba-de-calor-en-coches-electricos-por-que-es-imprescindible-en-invierno.atom                           /pages/revista  301
+/blogs/carga.atom                                                                                               /pages/revista  301
+/blogs/carga-en-casa-wallbox.atom                                                                               /pages/revista  301
+/blogs/carga-vehiculo-electrico.atom                                                                            /pages/revista  301
+/blogs/como-viajar-en-coche-electrico-planificacion-tiempos-y-carga-rapida.atom                                 /pages/revista  301
+/blogs/cuanto-cuesta-cargar-un-vehiculo-electrico.atom                                                          /pages/revista  301
+/blogs/degradacion-y-vida-util.atom                                                                             /pages/revista  301
+/blogs/diferentes-tipos-de-cables-y-conectores.atom                                                             /pages/revista  301
+/blogs/freno-regenerativo-y-pedales-como-funciona-y-cuanta-energia-recupera.atom                                /pages/revista  301
+/blogs/guias.atom                                                                                               /pages/revista  301
+/blogs/guias-de-compra.atom                                                                                     /pages/revista  301
+/blogs/mantenimiento-y-averias-en-coches-electricos-mitos-costes-y-piezas-de-desgaste.atom                      /pages/revista  301
+/blogs/mejores-coches-2026.atom                                                                                 /pages/revista  301
+/blogs/noticias.atom                                                                                            /pages/revista  301
+/blogs/novedades-y-lanzamientos.atom                                                                            /pages/revista  301
+/blogs/primeros-pasos-con-tu-coche-electrico-guia-esencial-de-inicio.atom                                       /pages/revista  301
+/blogs/tipos-de-baterias.atom                                                                                   /pages/revista  301
 
 /collections/*   /   301
 /collections     /   301
