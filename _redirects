@@ -5,6 +5,9 @@
 /en/blogs/novedades-y-lanzamientos/calendario-lanzamientos-coches-electricos-espana-2026   /blogs/lanzamientos-coches-electricos-chinos-2027/coches-electricos-chinos-llegan-espana-2027-lista-lanzamientos   301
 /blogs/novedades-y-lanzamientos/calendario-lanzamientos-coches-electricos-espana-2026      /blogs/lanzamientos-coches-electricos-chinos-2027/coches-electricos-chinos-llegan-espana-2027-lista-lanzamientos   301
 
+# Feed antiguo que Google sigue visitando (variante /en/ en un solo salto)
+/en/blogs/los-7-mitos-sobre-el-coche-electrico-desmentidos-con-datos.atom   /pages/revista   301
+
 # Versión en inglés antigua de Shopify (/en/...) -> misma página en español
 /en/*   /:splat   301
 
@@ -79,6 +82,7 @@
 /blogs/coche-electrico-vs-gasolina-2026-calculamos-el-ahorro-real-anual.atom                                    /pages/revista  301
 /blogs/comparativas-y-analisis.atom                                                                             /pages/revista  301
 /blogs/coche-electrico-circulando-por-autopista-a-alta-velocidad.atom                                           /pages/revista  301
+/blogs/los-7-mitos-sobre-el-coche-electrico-desmentidos-con-datos.atom                                          /pages/revista  301
 
 /collections/*   /   301
 /collections     /   301
