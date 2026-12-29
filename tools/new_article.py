@@ -34,7 +34,7 @@ tpl_blog = tpl_path.split('/')[1]
 body = open(spec['body_file'], encoding='utf-8').read()
 url_path = f"/blogs/{spec['blog']}/{spec['handle']}"
 full_title = (spec.get('seo_title') or spec['title'])
-page_title = full_title if '|' in full_title or '–' in full_title else f"{full_title} – Amura Movilidad Eléctrica"
+page_title = full_title if '|' in full_title or '–' in full_title else f"{full_title} | Amura"
 dt = datetime.fromisoformat(spec['date'])
 fecha = f"{dt.day} de {MESES[dt.month - 1]} de {dt.year}"
 

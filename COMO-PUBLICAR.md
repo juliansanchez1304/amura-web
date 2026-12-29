@@ -42,6 +42,7 @@ Desde la raíz del repo:
 python3 tools/new_article.py /tmp/atto2/spec.json
 python3 tools/update_listings.py /tmp/atto2/spec.json "Marcas y modelos"
 [ -f tools/add_analytics.py ] && python3 tools/add_analytics.py   # añade Analytics a la página nueva si falta (no duplica)
+python3 tools/seo.py   # títulos, migas, datos estructurados y "Sigue leyendo" (se puede repetir)
 git add -A && git commit -m "Publica artículo …" && git push origin main
 ```
 `update_listings.py` pone el artículo el primero en su blog (desplaza la última tarjeta a la página siguiente), lo añade a /pages/revista y al sitemap.
